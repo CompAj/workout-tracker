@@ -1,12 +1,14 @@
-FROM node@latest
+FROM node:latest
 
 
 WORKDIR /app
 
-COPY package.json .
+RUN npm i -g pnpm
 
-COPY src/ .
+COPY package.json pnpm-lock.yaml ./
 
-run pnpm i
+RUN pnpm install
 
-CMD ["pnpm run dev"]
+COPY . .
+
+CMD ["pnpm", "run", "dev", "--host", "0.0.0.0"]
